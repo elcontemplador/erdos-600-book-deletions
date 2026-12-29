@@ -10,12 +10,18 @@ Write $F_r(n)$ for the maximum number of edges on $n$ vertices with every edge i
 
 For every $n\ge7$ we obtain
 $$
- F_3(n)\le\frac{99}{50} F_2(n).
+ F_3(n)\le\frac{17}{9} F_2(n).
 $$
 
-[Two pages](TWO.md) shows that deletion alone always retains at least half the edges. This is sharp exactly for graphs whose edges are covered by tetrahedra and octahedra. We prove a linear improvement in the number of edges outside those blocks. For the extremal numbers, $F_3(n)=2F_2(n)$ with $n\ge3$ occurs precisely at 4 and 6.
+[Three sharp cases and a new comparison](NINTHS.md) gives the current bound. If a graph has one or two triangles per edge, deletion can always leave exactly one at each retained edge with the following guarantees.
 
-[Adding edges](REWIRE.md) uses that stability result. It isolates a small set of vertices and uses them as apices of new triangles on pairs from distinct blocks. For this part, read **TWO §§1–2 and 4, then REWIRE**. Section 3 of TWO treats the weak variant.
+* At least **one half** of the edges in general. Equality holds precisely for unions of tetrahedron and octahedron blocks.
+* At least **$6/11$** outside those blocks. Equality holds precisely for blocks that are octahedra missing one edge.
+* At least **$4/7$** outside all three types. Gluing two incomplete octahedra along a one-page edge gives a block with equality.
+
+The key input is [a sharp bound for subcubic graphs](https://github.com/elcontemplador/regular-graph-covers/blob/753bcd721c57c087fc64ac281c83abee2e65e742/BOUNDARY.md). A randomized construction with new edges then improves the uniform comparison for the extremal numbers. It treats incomplete octahedra after removing vertices, since new instances can arise during removal.
+
+**Reading guide.** The current proof is in [NINTHS](NINTHS.md) and in Notes III–V of the [illustrated manuscript](https://github.com/elcontemplador/regular-graph-covers/blob/753bcd721c57c087fc64ac281c83abee2e65e742/covers.pdf). The original [two-page argument](TWO.md) and [construction](REWIRE.md) are retained for the earlier $99/50$ bound. They also show that $F_3(n)=2F_2(n)$ with $n\ge3$ occurs precisely at 4 and 6. Section 3 of TWO treats the weak variant.
 
 ## Two independent results
 
@@ -31,11 +37,13 @@ The theorems have written proofs independent of all code. The scripts use only t
 ~~~text
 python -I -B two_check.py --seven
 python -I -B rewire_check.py
+python -I -B ninths_check.py
 python -I -B audit.py
 ~~~
 
 * The first computes optimum subgraphs by subset dynamic programming. It scans every labeled graph of orders 3 through 7, with 82,865 nonempty inputs satisfying the one-to-two-page hypothesis. It checks both stability margins, the equality cases and the small extremal numbers. Omit the option for orders through six.
 * The second checks the exact rational margins and 2,056 constructions on a graph with blocks sharing vertices, including octahedra sharing two opposite vertices.
+* The third checks the sharp deletion examples, all constructions for orders 7 to 17, exact probability margins through order 5,000, and 2,112 reconstructions with overlapping blocks. These include incomplete octahedra created during removal.
 * The last tests random deletion accounting over finite outcomes, incidence estimates, projection, partial duplication and repairs. These checks do not certify any limit.
 
 ## Provenance

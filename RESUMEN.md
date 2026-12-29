@@ -12,7 +12,11 @@ Erdős preguntó qué ocurre si permitimos un triángulo más por línea y hacem
 
 Permitamos primero que cada línea pertenezca a uno o dos triángulos. [Demostramos](TWO.md) que siempre se puede conservar al menos la mitad de las líneas de modo que cada una quede en un solo triángulo. También identificamos todos los casos en que es imposible conservar más. Sus líneas se agrupan en tetraedros y octaedros.
 
-Hay una libertad importante en la pregunta original. Podemos volver a dibujar el grafo sobre los mismos puntos. [Aprovechando esa libertad](REWIRE.md) demostramos que, a partir de siete puntos, el máximo con dos triángulos permitidos por línea es como mucho **1,98 veces** el máximo con uno. En cuatro y seis puntos sí se alcanza el doble. Son los únicos tamaños con esa igualdad entre los que admiten algún triángulo.
+Hay una libertad importante en la pregunta original. Podemos volver a dibujar el grafo sobre los mismos puntos. [Aprovechando esa libertad](NINTHS.md) demostramos que, a partir de siete puntos, el máximo con dos triángulos permitidos por línea es como mucho **17/9 veces** el máximo con uno, aproximadamente **1,889**. En cuatro y seis puntos sí se alcanza el doble. Son los únicos tamaños con esa igualdad entre los que admiten algún triángulo.
+
+La [primera versión](REWIRE.md) daba 1,98. La mejora viene de entender dos ejemplos concretos. Al octaedro al que le falta una línea le quedan 11, de las que podemos conservar exactamente 6. Si pegamos dos de estos octaedros por una línea que solo esté en un triángulo de cada uno, obtenemos 21 líneas, de las que podemos conservar exactamente 12. Demostramos que, una vez que se excluyen los bloques anteriores en cada paso, esas dos proporciones son las mejores garantías que se pueden dar.
+
+El [manuscrito ilustrado](https://github.com/elcontemplador/regular-graph-covers/blob/753bcd721c57c087fc64ac281c83abee2e65e742/covers.pdf) reúne las demostraciones. El capítulo V se dedica al problema 600. El ejemplo de las 21 líneas aparece también al final de la [primera sección de ese capítulo](NINTHS.md#1-strong-deletion-outside-three-types-of-blocks).
 
 ## Una diferencia grande en intervalos enteros
 

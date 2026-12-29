@@ -80,6 +80,8 @@ def run(n):
         one_page = (g ^ twice).bit_count()
         weak_gain = 3*best_weak[g] - 2*count
         strong_gain = 2*best_strong[g] - count
+        need(11*(best_strong[g]-(count-ms)//2) >= 6*ms, "6/11 retention",n,g)
+        need(4*strong_gain >= one_page, "boundary margin",n,g)
         need(46*weak_gain >= mw, "weak margin", n, g)
         need(200*strong_gain >= 4*ms + 3*one_page, "strong margin", n, g)
         need((weak_gain == 0) == (mw == 0), "weak equality", n, g)
@@ -89,7 +91,7 @@ def run(n):
     f2 = best_strong[-1]
     need(f3 <= 2*f2 and (f3 == 2*f2) == (n in (4, 6)), "extrema")
     if n >= 7:
-        need(50*f3 <= 99*f2, "comparison")
+        need(9*f3 <= 17*f2, "comparison")
     print("Order, inputs, weak and strong equalities, F2, F3",
           n, inputs, weak_ties, strong_ties, f2, f3)
     return inputs
